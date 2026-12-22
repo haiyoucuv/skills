@@ -1,31 +1,115 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/brand-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/brand-light.png" />
+  <img alt="haiyoucuv" src="./assets/brand-light.png" width="220" />
+</picture>
+
 # haiyoucuv/skills
 
-Open-source **Agent Skills** compatible with Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Pi, and other `SKILL.md`-compatible AI agents.
+**Curated, zero-dependency Agent Skills (`SKILL.md` standard) for high-leverage work.**
 
-## Available Skills
+Compatible with **Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Pi, Windsurf**, and 50+ AI agents.
 
-| Skill | Description | Install |
-| :--- | :--- | :--- |
-| [**fly-and-learn**](./skills/fly-and-learn/README.md) ([中文](./skills/fly-and-learn/README.zh-CN.md)) | AI agents let you fly through work—don't let your growth be left behind. Turn verified work across any profession into a date-partitioned, indexable growth vault, periodic reviews, role-targeted resumes, interview/defense drills, and vault linting. | `npx skills add haiyoucuv/skills --skill fly-and-learn` |
+**English** · [简体中文](./README.zh-CN.md)
 
-## Installation
+[![GitHub Stars](https://img.shields.io/github/stars/haiyoucuv/skills?style=flat-square&logo=github&color=4f46e5)](https://github.com/haiyoucuv/skills/stargazers)
+[![skills.sh](https://img.shields.io/badge/skills.sh-Install%20via%20CLI-06b6d4?style=flat-square)](https://skills.sh)
+[![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-6366f1?style=flat-square)](https://agentskills.io)
+[![Zero Dependencies](https://img.shields.io/badge/runtime-Pure%20Markdown%20(Zero%20Deps)-10b981?style=flat-square)](./skills/fly-and-learn/SKILL.md)
+[![License: MIT](https://img.shields.io/github/license/haiyoucuv/skills?style=flat-square)](./LICENSE)
 
-### Install a Single Skill
+</div>
+
+---
+
+## Quick Install via [`skills.sh`](https://skills.sh)
 
 ```bash
-npx skills add haiyoucuv/skills --skill <skill-name>
-
-# Example:
+# Install a single skill (recommended)
 npx skills add haiyoucuv/skills --skill fly-and-learn
-```
 
-### Install All Skills
-
-```bash
+# Or install all skills in this repository
 npx skills add haiyoucuv/skills
 ```
 
-> **No Node.js installed?** Every skill in this repo is pure Markdown with zero runtime dependencies—you can download the folder under `skills/<skill-name>/` and copy it directly into your agent's global skills directory (see each skill's README for exact paths).
+> **No Node.js or Python installed?** Ideal for non-technical professionals (product, finance, operations, legal, consulting). Every skill in this repo is **100% pure Markdown** — download the folder under `skills/<skill-name>/` and drop it directly into your agent's global skills directory (`~/.agents/skills/`).
+
+---
+
+## Featured Skill: `fly-and-learn`
+
+> **You ship 10× faster with AI agents — then forget why it worked by Friday.**
+> When weekly reports, performance reviews, promotion defenses, or interviews arrive, you've delivered mountains of value yet struggle to recall the tradeoffs, root causes, and numbers as your own mastery.
+
+<div align="center">
+  <img src="./assets/preview.png" width="100%" alt="fly-and-learn preview: date-partitioned INDEX.md vault and Mode 4 Mock Interview Drill" />
+</div>
+
+### Five Built-in Modes (Zero Setup, All Professions)
+
+1. **`Capture` (Noise-Free Distillation)** — Filters out routine busywork and captures only verified high-signal work (key tradeoffs, quantified wins, root-cause guardrails, 0-to-1 workflows, transferable methodologies, and verified **human corrections of AI**) into date-partitioned YAML Markdown files under `entries/YYYY/YYYY-MM/`, automatically indexed in `INDEX.md` with a **30-second spoken pitch** and **tough follow-up questions**.
+2. **`Review` (Weekly / Quarterly / Annual Reports)** — Scans `INDEX.md` by date and `impact`, follows `related` causal chains, and turns raw entries into manager-ready updates (translating domain jargon into business impact).
+3. **`Resume` (Role-Targeted Secondary Distillation)** — Keep full nuance at capture time; distill on demand into crisp, quantified STAR resume bullets or promotion narratives strictly grounded in verified records.
+4. **`Drill` (Interview & Promotion Defense Simulation)** — Acts as a tough interviewer or promotion panelist quizzing you one probing question at a time on the hardest decisions *your AI agent just helped you deliver*.
+5. **`Lint` (Vault Hygiene, Deduplication & Pruning)** — Audits `INDEX.md` and all entries to flag low-signal trivia, overlapping duplicates to merge, missing `related` links, broken links, and sanitization leaks.
+
+---
+
+## Why `fly-and-learn` vs. Alternatives?
+
+| Capability | **`fly-and-learn`** | Manual Notes (Notion / Obsidian) | AI Memory Plugins (`claude-mem` / `basic-memory`) | Git Brag Tools (`bragdoc`) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Works for Any Profession** (Eng, Product, Finance, Ops, Legal…) | **Yes** | Yes | Mostly devs | Devs / Git only |
+| **Designed for Human Mastery** (30s Pitch + Interview/Defense Drill) | **Yes** | Manual | No (for AI context) | No |
+| **Zero Runtime Dependencies** (No Node.js / Python / DB / MCP needed) | **Yes (Pure `.md`)** | SaaS / App | Requires MCP / DB | Requires CLI / Git |
+| **Index-First Date-Partitioned Vault** (`INDEX.md` + YAML + `related`) | **Yes** | Manual | Vector / Graph | Flat / App DB |
+| **Mandatory Privacy Sanitization & Repo Isolation** | **Built-in** | Manual | Varies | Local Git |
+| **Built-in Deduplication & Pruning (`Lint` Mode)** | **Yes** | Manual | Rare | No |
+
+---
+
+## Available Skills
+
+| Skill | Summary | Docs | Install |
+| :--- | :--- | :---: | :--- |
+| **`fly-and-learn`** | Date-partitioned, indexable personal growth vault, periodic reviews, secondary STAR resume distillation, mock interview/defense drills, and vault linting across any profession. | [EN](./skills/fly-and-learn/README.md) · [中文](./skills/fly-and-learn/README.zh-CN.md) | `npx skills add haiyoucuv/skills --skill fly-and-learn` |
+
+---
+
+## Vault Layout (Obsidian & Git Ready)
+
+```text
+<your-vault>/
+├── INDEX.md                                 # Master reverse-chronological index (agents scan this first!)
+├── entries/
+│   └── YYYY/
+│       └── YYYY-MM/
+│           └── YYYY-MM-DD-<slug>.md         # Atomic YAML-frontmatter entry (impact, type, related, 30s pitch)
+├── weekly/
+│   └── YYYY/
+│       └── YYYY-Www.md                      # Weekly rollup linking directly to entries/
+└── outputs/
+    └── career-highlights.md                 # Rolling brag-doc & derived resume/review drafts
+```
+
+### Optional: Auto-Evaluate Milestones Every Session
+
+Paste these 3 lines into your global `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`:
+
+```markdown
+## Fly and Learn (Personal Growth Vault)
+After completing and verifying any high-value milestone (key decision/tradeoff, quantified impact, deep root-cause guardrail, 0-to-1 workflow/system, transferable methodology, or human correction of AI), invoke the `fly-and-learn` skill to capture a sanitized, date-indexed entry into my personal vault (never log routine busywork, mechanical edits, or unverified guesses).
+```
+
+---
+
+## Star & Contributing
+
+If `fly-and-learn` helps you turn fast AI delivery into lasting career assets, consider giving this repo a **Star** so more builders and professionals can discover it on GitHub and [`skills.sh`](https://skills.sh).
+
+PRs, feedback, and cross-industry rubric improvements are always welcome!
 
 ## License
 
