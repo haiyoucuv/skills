@@ -49,7 +49,7 @@ npx skills add haiyoucuv/skills
 
 ### Five Built-in Modes (Zero Setup, All Professions)
 
-1. **`Capture` (Noise-Free Distillation)** — Filters out routine busywork and captures only verified high-signal work (key tradeoffs, quantified wins, root-cause guardrails, 0-to-1 workflows, transferable methodologies, and verified **human corrections of AI**) into date-partitioned YAML Markdown files under `entries/YYYY/YYYY-MM/`, automatically indexed in `INDEX.md` with a **30-second spoken pitch** and **tough follow-up questions**.
+1. **`Capture` (In-Session & Daily/Weekly Batch Digest)** — Filters out routine busywork and captures only verified high-signal work (key tradeoffs, quantified wins, root-cause guardrails, 0-to-1 workflows, transferable methodologies, and verified **human corrections of AI**) — either right after a task or via a hands-free **daily/weekly backfill digest** — into date-partitioned YAML Markdown files under `entries/YYYY/YYYY-MM/`, automatically indexed in `INDEX.md` with a **30-second spoken pitch** and **tough follow-up questions**.
 2. **`Review` (Weekly / Quarterly / Annual Reports)** — Scans `INDEX.md` by date and `impact`, follows `related` causal chains, and turns raw entries into manager-ready updates (translating domain jargon into business impact).
 3. **`Resume` (Role-Targeted Secondary Distillation)** — Keep full nuance at capture time; distill on demand into crisp, quantified STAR resume bullets or promotion narratives strictly grounded in verified records.
 4. **`Drill` (Interview & Promotion Defense Simulation)** — Acts as a tough interviewer or promotion panelist quizzing you one probing question at a time on the hardest decisions *your AI agent just helped you deliver*.
@@ -93,6 +93,14 @@ npx skills add haiyoucuv/skills
 └── outputs/
     └── career-highlights.md                 # Rolling brag-doc & derived resume/review drafts
 ```
+
+### Hands-Free Daily / Weekly Review Workflow (Set & Forget)
+
+Prefer **zero interruptions while working** and only want to review once a day or once a week? Pair `fly-and-learn`'s built-in **Batch Digest** with your agent's native scheduler (or a single Friday prompt):
+
+- **Antigravity (`/automation`) / Claude Code (`/schedule` or `/loop`) / OS Cron**: schedule daily at 20:00 or every Friday at 17:30 with:
+  > *"Use `fly-and-learn` to digest my verified high-value work from the past 24 hours (or 7 days), log sanitized entries to my vault, update `INDEX.md` and weekly rollup, and show me a 1-screen review checklist."*
+- **Zero-scheduler habit**: simply paste that same sentence every Friday afternoon—then spend 30 seconds skimming `INDEX.md`.
 
 ### Optional: Auto-Evaluate Milestones Every Session
 

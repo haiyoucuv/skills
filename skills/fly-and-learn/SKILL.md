@@ -2,16 +2,17 @@
 name: fly-and-learn
 description: >-
   Turn verified high-value AI-assisted work across any profession into a date-partitioned,
-  indexable growth vault, periodic reviews, role-targeted resumes, interview/defense drills,
-  and vault linting. Use after verified milestones, key tradeoffs, quantified impact, deep
-  root-cause guardrails, 0-to-1 workflows, or human corrections of AI; or when asked to log
-  wins/lessons, write reviews/resumes, run drills, or prune/deduplicate the vault. Don't use
-  for routine project docs, code comments, or unverified brainstorms.
-  触发：高价值产出/人类纠偏沉淀、周报述职、简历提炼、面试答辩拷打、成长库巡检合并。
+  indexable growth vault, daily/weekly digests, periodic reviews, role-targeted resumes,
+  interview/defense drills, and vault linting. Use after verified milestones, key tradeoffs,
+  quantified impact, deep root-cause guardrails, 0-to-1 workflows, or human corrections of AI;
+  or when asked to log wins/lessons, digest past 24h/7d work, write reviews/resumes, run drills,
+  or prune/deduplicate the vault. Don't use for routine project docs, code comments, or
+  unverified brainstorms.
+  触发：高价值产出/人类纠偏沉淀、每日/每周自动盘点、周报述职、简历提炼、面试答辩拷打、成长库巡检合并。
 license: MIT
 metadata:
   author: haiyoucuv
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # fly-and-learn
@@ -29,15 +30,15 @@ AI agents let you fly through delivery—this skill prevents your personal maste
 
 ---
 
-## 1. Vault Discovery (Zero Hardcoded Paths)
+## 1. Vault Discovery (Zero Config Files · Convention Over Configuration)
 
 Resolve the user's personal growth vault in order:
 
-1. Environment variable `FLY_AND_LEARN_DIR` (if set and non-empty).
-2. Local user config `~/.fly-and-learn/config.json` → `{ "vaultDir": "<absolute-path>", "autoCapture": "ask" | "silent" }`.
-3. If neither exists yet (first run):
-   - Ask the user once where to store their personal vault (suggest `~/.fly-and-learn/vault`, an Obsidian vault subfolder, or a dedicated personal folder outside company repos; never store personal career logs inside a tracked company repository unless gitignored).
-   - Persist the chosen path to `~/.fly-and-learn/config.json` and initialize the vault structure below.
+1. An explicit vault path specified by the user (in the current prompt or their own `AGENTS.md` / `CLAUDE.md`) or the environment variable `FLY_AND_LEARN_DIR` (if set and non-empty).
+2. Default convention directory `~/.fly-and-learn/vault` (if it already exists, use it directly—zero setup required).
+3. On first run (neither exists yet):
+   - Ask the user once whether to initialize `~/.fly-and-learn/vault` or use another personal folder outside company repos (e.g., an Obsidian vault subfolder, which they can keep across sessions via `FLY_AND_LEARN_DIR`).
+   - Initialize the vault structure below without writing any hidden behavior-modifying config files; never store personal career logs inside a tracked company repository unless gitignored.
 
 ### Date-Partitioned, Indexable Vault Layout
 
@@ -66,8 +67,10 @@ Resolve the user's personal growth vault in order:
 
 ## 2. Five Operating Modes
 
-### Mode 1 · `Capture` (Post-Milestone Distillation)
-Trigger when a meaningful piece of work finishes **and is verified** (real execution, test/benchmark, user/business outcome, or stakeholder sign-off confirmed), when a **human correction of AI** uncovers a critical domain boundary/judgment that gets verified, or when the user asks to record an insight or lesson.
+### Mode 1 · `Capture` (In-Session Distillation & Daily/Weekly Batch Digest)
+Trigger in two ways:
+- **In-Session Capture**: right after a meaningful piece of work finishes **and is verified** (real execution, test/benchmark, user/business outcome, or stakeholder sign-off confirmed), when a **human correction of AI** uncovers a critical domain boundary/judgment, or when the user asks to record an insight or lesson.
+- **Daily / Weekly Batch Digest (Backfill)**: when the user asks to digest/backfill their past 24 hours or past week (e.g., *"digest my high-value work from today/this week"*, or invoked from their agent's native scheduler such as `/automation` or `/schedule`). Inspect only user-approved local work signals (e.g., recent `git log` in the active workspace, recent daily notes/work logs the user points to, or summaries the user pastes), deduplicate against `INDEX.md`, filter strictly through the value gate, write only verified high-signal entries, and return a compact **1-screen Review Checklist** (logged items, skipped noise, and anything to trim) so the user only needs to review once a day or once a week.
 
 1. **Apply the Universal Value Gate** ([references/rubric.md](references/rubric.md)):
    - Record ONLY if the work hits ≥1 of the 5 pillars: **Key Decisions & Tradeoffs**, **Quantified Impact & Optimization**, **Deep Root-Cause & Risk Guardrails**, **0-to-1 System / Asset / Workflow**, or **Transferable Methodology** (paying special attention to verified **human corrections of AI** that reveal tacit expertise).
@@ -82,7 +85,8 @@ Trigger when a meaningful piece of work finishes **and is verified** (real execu
    - Append a 1–2 line summary bullet (with relative link) to `weekly/YYYY/YYYY-Www.md`.
    - If `impact: high`, optionally append/refine an entry in `outputs/career-highlights.md`.
 4. **Stay Non-Intrusive**:
-   - Respect `autoCapture` in `config.json`: if `"silent"`, write concisely and append a single-line notice at the end of your reply (`[fly-and-learn] Logged "<title>" → entries/YYYY/YYYY-MM/YYYY-MM-DD-<slug>.md`); if `"ask"` (or unset), briefly ask before writing.
+   - When the user explicitly requests `Capture` or `Batch Digest`, write the sanitized entries directly and report exact file paths concisely (`[fly-and-learn] Logged "<title>" → entries/YYYY/YYYY-MM/YYYY-MM-DD-<slug>.md`).
+   - When proactively proposing a capture at the end of an unrelated task, always ask briefly first before writing.
 
 ### Mode 2 · `Review` (Weekly / Monthly / Quarterly / Annual Synthesis)
 Trigger when the user asks for a weekly report, monthly/quarterly summary, performance review, or promotion recap (周报 / 月报 / 季度总结 / 述职报告).

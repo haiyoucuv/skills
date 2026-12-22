@@ -45,10 +45,10 @@ Ideal for non-technical professionals (product, finance, operations, legal, cons
 
 ## Date-Partitioned Indexable Vault & Privacy First
 
-`fly-and-learn` never hardcodes paths and never pollutes your company repository:
+`fly-and-learn` uses **convention over configuration**—zero hidden config files and zero pollution of your company repository:
 
-1. Reads `FLY_AND_LEARN_DIR` environment variable, or `~/.fly-and-learn/config.json` (`{ "vaultDir": "...", "autoCapture": "ask" | "silent" }`).
-2. On first use, asks where you want your personal vault (e.g., `~/.fly-and-learn/vault`, your **Obsidian Vault**, or a private local folder).
+1. Checks `FLY_AND_LEARN_DIR` environment variable (or an explicit path you state in your prompt / `AGENTS.md`), otherwise defaults cleanly to `~/.fly-and-learn/vault`.
+2. On first run, confirms whether to initialize `~/.fly-and-learn/vault` or use your **Obsidian Vault** / custom private folder.
 3. Enforces a **strict universal sanitization rubric** (`references/rubric.md`): strips secrets, internal URLs/codenames, cloud-vendor bucket prefixes, client names, PII, and confidential business data before writing a single line.
 
 ```text
@@ -101,6 +101,7 @@ If you want your agent to **automatically evaluate high-value milestones at the 
 ## Quick Usage Prompts
 
 - *"Log what we just completed with `fly-and-learn`."*
+- *"Use `fly-and-learn` to digest my verified high-value work from today / this week into my vault and show me a short review checklist."*
 - *"Generate my weekly / quarterly review from my `fly-and-learn` vault."*
 - *"Distill 4 crisp STAR resume bullets targeting Senior Product / AI Agent / Growth Lead roles from my vault."*
 - *"Quiz me like a tough interviewer / promotion panel on the 3 hardest decisions I made this month."*
