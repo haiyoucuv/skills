@@ -15,7 +15,7 @@ Compatible with **Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Pi, W
 **English** · [简体中文](./README.zh-CN.md)
 
 [![GitHub Stars](https://img.shields.io/github/stars/haiyoucuv/skills?style=flat-square&logo=github&color=4f46e5)](https://github.com/haiyoucuv/skills/stargazers)
-[![skills.sh](https://img.shields.io/badge/skills.sh-Install%20via%20CLI-06b6d4?style=flat-square)](https://skills.sh)
+[![skills.sh](https://img.shields.io/badge/skills.sh-Install%20via%20CLI-06b6d4?style=flat-square)](https://skills.sh/haiyoucuv/skills/fly-and-learn)
 [![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-6366f1?style=flat-square)](https://agentskills.io)
 [![Zero Dependencies](https://img.shields.io/badge/runtime-Pure%20Markdown%20(Zero%20Deps)-10b981?style=flat-square)](./skills/fly-and-learn/SKILL.md)
 [![License: MIT](https://img.shields.io/github/license/haiyoucuv/skills?style=flat-square)](./LICENSE)
@@ -24,7 +24,7 @@ Compatible with **Antigravity, Claude Code, Cursor, Codex CLI, Gemini CLI, Pi, W
 
 ---
 
-## Quick Install via [`skills.sh`](https://skills.sh)
+## Quick Install via [`skills.sh`](https://skills.sh/haiyoucuv/skills/fly-and-learn)
 
 ```bash
 # Install a single skill (recommended)
@@ -96,18 +96,19 @@ npx skills add haiyoucuv/skills
 
 ### Optional: Auto-Evaluate Milestones Every Session
 
-Paste these 3 lines into your global `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`:
+Paste these 3 restrained lines into your always-on global rules — **Antigravity** (`~/.gemini/config/rules/fly-and-learn.md`), **Claude Code** (`~/.claude/CLAUDE.md`), **Codex** (`~/.codex/AGENTS.md`), or **Cursor** (User Rules / `.cursorrules`):
 
 ```markdown
-## Fly and Learn (Personal Growth Vault)
-After completing and verifying any high-value milestone (key decision/tradeoff, quantified impact, deep root-cause guardrail, 0-to-1 workflow/system, transferable methodology, or human correction of AI), invoke the `fly-and-learn` skill to capture a sanitized, date-indexed entry into my personal vault (never log routine busywork, mechanical edits, or unverified guesses).
+## Fly and Learn (High-Bar Personal Growth Capture)
+- Only after completing and verifying a genuinely high-value milestone (non-trivial tradeoff, significant quantified win, deep root-cause guardrail, 0-to-1 workflow/system, or a verified user correction of AI), append at most one short trailing line asking whether to log it via the `fly-and-learn` skill—never write silently without asking.
+- Stay completely silent on routine work, Q&A, small fixes, docs/formatting edits, or unverified ideas.
 ```
 
 ---
 
 ## Star & Contributing
 
-If `fly-and-learn` helps you turn fast AI delivery into lasting career assets, consider giving this repo a **Star** so more builders and professionals can discover it on GitHub and [`skills.sh`](https://skills.sh).
+If `fly-and-learn` helps you turn fast AI delivery into lasting career assets, consider giving this repo a **Star** so more builders and professionals can discover it on GitHub and [`skills.sh`](https://skills.sh/haiyoucuv/skills/fly-and-learn).
 
 PRs, feedback, and cross-industry rubric improvements are always welcome!
 

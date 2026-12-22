@@ -88,11 +88,12 @@ Because every entry is stored as an atomic, date-partitioned file with YAML fron
 
 Because Agent Skills load progressively on demand, `fly-and-learn` works out of the box whenever you mention logging, retrospectives, weekly reports, reviews, resumes, or interview/defense prep.
 
-If you want your agent to **always evaluate high-value milestones automatically at the end of every session**, paste these 3 lines into your global `AGENTS.md`, `CLAUDE.md`, or `.cursorrules`:
+If you want your agent to **automatically evaluate high-value milestones at the end of every session without being noisy**, paste these restrained lines into your always-on global rules — **Antigravity** (`~/.gemini/config/rules/fly-and-learn.md`), **Claude Code** (`~/.claude/CLAUDE.md`), **Codex** (`~/.codex/AGENTS.md`), or **Cursor** (`.cursorrules`):
 
 ```markdown
-## Fly and Learn (Personal Growth Vault)
-After completing and verifying any high-value milestone (key decision/tradeoff, quantified impact, deep root-cause guardrail, 0-to-1 workflow/system, or transferable methodology), invoke the `fly-and-learn` skill to capture a sanitized, date-indexed entry into my personal vault (never log routine busywork, mechanical edits, or unverified guesses).
+## Fly and Learn (High-Bar Personal Growth Capture)
+- Only after completing and verifying a genuinely high-value milestone (non-trivial tradeoff, significant quantified win, deep root-cause guardrail, 0-to-1 workflow/system, or a verified user correction of AI), append at most one short trailing line asking whether to log it via the `fly-and-learn` skill—never write silently without asking.
+- Stay completely silent on routine work, Q&A, small fixes, docs/formatting edits, or unverified ideas.
 ```
 
 ---

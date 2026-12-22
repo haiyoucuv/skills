@@ -15,7 +15,7 @@
 [English](./README.md) · **简体中文**
 
 [![GitHub Stars](https://img.shields.io/github/stars/haiyoucuv/skills?style=flat-square&logo=github&color=4f46e5)](https://github.com/haiyoucuv/skills/stargazers)
-[![skills.sh](https://img.shields.io/badge/skills.sh-CLI%20一键安装-06b6d4?style=flat-square)](https://skills.sh)
+[![skills.sh](https://img.shields.io/badge/skills.sh-CLI%20一键安装-06b6d4?style=flat-square)](https://skills.sh/haiyoucuv/skills/fly-and-learn)
 [![Agent Skills Standard](https://img.shields.io/badge/standard-agentskills.io-6366f1?style=flat-square)](https://agentskills.io)
 [![Zero Dependencies](https://img.shields.io/badge/runtime-纯%20Markdown%20零依赖-10b981?style=flat-square)](./skills/fly-and-learn/README.zh-CN.md)
 [![License: MIT](https://img.shields.io/github/license/haiyoucuv/skills?style=flat-square)](./LICENSE)
@@ -24,7 +24,7 @@
 
 ---
 
-## 一键安装（通过 [`skills.sh`](https://skills.sh)）
+## 一键安装（通过 [`skills.sh`](https://skills.sh/haiyoucuv/skills/fly-and-learn)）
 
 ```bash
 # 安装单个技能（推荐）
@@ -93,20 +93,21 @@ npx skills add haiyoucuv/skills
     └── career-highlights.md                 # 滚动素材库 & 二次提炼的简历/述职草稿
 ```
 
-### 可选：开启全会话自动评估触发
+### 可选：开启全会话自动评估触发（高门槛、零打扰）
 
-把下面 3 行贴进你的全局 `AGENTS.md` / `CLAUDE.md` / `.cursorrules`：
+将下面 3 行克制版规则放入对应工具的全局常驻规则中——**Antigravity**（`~/.gemini/config/rules/fly-and-learn.md`）、**Claude Code**（`~/.claude/CLAUDE.md`）、**Codex**（`~/.codex/AGENTS.md`）或 **Cursor**（User Rules / `.cursorrules`）：
 
 ```markdown
-## Fly and Learn（个人成长沉淀）
-每当完成并验证通过高价值工作产出（关键决策与权衡、量化提效与增长、深度复盘与永久防线、0-to-1 体系/工作流、可迁移方法论，或人类纠偏 AI 暴露的领域判断力）时，主动调用 `fly-and-learn` skill，按脱敏规范将要点按日期沉淀并更新个人成长库索引（严禁记录日常琐事、机械修改或未验证猜想）。
+## Fly and Learn（高门槛个人成长沉淀）
+- 仅在完成并验证通过真正高价值的产出（关键决策与权衡、明显量化提效、深坑根因防线、0-to-1 体系/工作流，或人类明显纠偏 AI 的瞬间）时，在回复末尾用最多一行简短询问是否调用 `fly-and-learn` 记录，不擅自静默落盘。
+- 日常开发、普通问答、小修小补、改文档或未验证猜想一律保持静默（宁漏勿滥）。
 ```
 
 ---
 
 ## 支持与贡献
 
-如果 `fly-and-learn` 帮你把飞速的 AI 协作沉淀成了长期的个人职业资产，欢迎顺手点一个 **Star**，让更多职场人和开发者在 GitHub 与 [`skills.sh`](https://skills.sh) 发现它。
+如果 `fly-and-learn` 帮你把飞速的 AI 协作沉淀成了长期的个人职业资产，欢迎顺手点一个 **Star**，让更多职场人和开发者在 GitHub 与 [`skills.sh`](https://skills.sh/haiyoucuv/skills/fly-and-learn) 发现它。
 
 欢迎提 Issue 或 PR 分享更多行业的价值门禁与模板经验！
 

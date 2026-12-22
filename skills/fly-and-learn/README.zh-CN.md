@@ -80,11 +80,12 @@ npx skills add haiyoucuv/skills --skill fly-and-learn
 
 ## 可选：开启全会话 100% 自动触发
 
-标准 Skill 属于按需加载；如果你希望 Claude Code / Cursor / Antigravity 每次完成重要产出后**自动评估并沉淀**，只需把下面 3 行贴进你的全局 `AGENTS.md` / `CLAUDE.md` / `.cursorrules` 即可：
+标准 Skill 属于按需加载；如果你希望 Agent 每次完成重大产出后**自动评估提醒、又不会在日常杂事上频繁打扰**，只需把下面克制版规则贴进对应工具的全局常驻规则——**Antigravity**（`~/.gemini/config/rules/fly-and-learn.md`）、**Claude Code**（`~/.claude/CLAUDE.md`）、**Codex**（`~/.codex/AGENTS.md`）或 **Cursor**（`.cursorrules`）：
 
 ```markdown
-## Fly and Learn（个人成长沉淀）
-每当完成并验证通过高价值工作产出（关键决策与权衡、量化提效与增长、深度复盘与永久防线、0-to-1 体系/工作流、可迁移方法论）时，主动调用 `fly-and-learn` skill，按脱敏规范将要点按日期沉淀并更新个人成长库索引（严禁记录日常琐事、机械修改或未验证猜想）。
+## Fly and Learn（高门槛个人成长沉淀）
+- 仅在完成并验证通过真正高价值的产出（关键决策与权衡、明显量化提效、深坑根因防线、0-to-1 体系/工作流，或人类明显纠偏 AI 的瞬间）时，在回复末尾用最多一行简短询问是否调用 `fly-and-learn` 记录，不擅自静默落盘。
+- 日常开发、普通问答、小修小补、改文档或未验证猜想一律保持静默（宁漏勿滥）。
 ```
 
 ---
